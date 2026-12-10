@@ -34,7 +34,7 @@ label = args.mode + (" + rerank" if args.rerank else "")
 print(f"\nTop {len(results)} results for \"{args.query}\" ({label}):\n")
 for i, doc in enumerate(results, 1):
     loc = doc["location"]
-    print(f"{i}. {doc['_id']}  score={doc['score']}  {doc['claim_type']}  {doc['status']}  "
+    print(f"{i}. {doc['_id']}  score={doc['score']:.4f}  {doc['claim_type']}  {doc['status']}  "
           f"{loc['city']}, {loc['state']}  reserve=${doc['reserve_amount']:,.0f}")
     print(f"   {doc['summary']}")
 if not results:

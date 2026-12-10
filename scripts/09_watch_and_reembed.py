@@ -28,7 +28,7 @@ try:
         for change in stream:
             claim = change["fullDocument"]
             text = build_search_text(claim)
-            vector = embed_documents([text])[0]
+            vector = embed_documents([text])[0]  # one text, one request
             collection.update_one(
                 {"_id": claim["_id"]},
                 {"$set": {"search_text": text, "embedding": vector, "embedding_model": EMBEDDING_MODEL}},
