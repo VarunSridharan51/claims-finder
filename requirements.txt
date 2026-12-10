@@ -1,0 +1,4 @@
+pymongo>=4.10
+voyageai>=0.3
+anthropic>=1.0
+python-dotenv>=1.0
