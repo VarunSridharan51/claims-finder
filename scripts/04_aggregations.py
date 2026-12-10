@@ -6,7 +6,7 @@ from claims_finder.config import get_collection
 
 collection = get_collection()
 
-print("1) Average payout on closed claims, by state and claim type (top 8 by total paid)")
+print("1) Average payout on closed and subrogation claims, by state and claim type (top 8 by total paid)")
 payouts = [
     {"$match": {"status": {"$in": ["closed", "subrogation"]}}},
     {"$group": {
